@@ -24,6 +24,14 @@ footer{text-align:center;padding:20px}
 </header>
 <form id="order">
   <h2>استمارة الطلب</h2>
+  <label>
+  ماركة الساعة المفضلة
+  <input type="text" id="brand" placeholder="اكتب الماركة التي تريدها" required>
+  </label>
+  <label>
+  اللون المفضل
+  <input type="text" id="color" placeholder="اكتب اللون الذي تريده" required>
+  </label>
   <label>الاسم<input id="name" required></label>
   <label>اللقب<input id="family" required></label>
   <label>رقم الهاتف<input id="phone" type="tel" pattern="0[5-7][0-9]{8}" placeholder="0550123456" required></label>
@@ -38,8 +46,10 @@ footer{text-align:center;padding:20px}
 const $ = id => document.getElementById(id);
 $("order").onsubmit = e => {
   e.preventDefault();
-  const msg = `طلب جديد
-الاسم: ${$("name").value}
+ const msg =طلب جديد 
+  الماركة المفضلة: ${$("brand").value}
+اللون المفضل: ${$("color").value}
+الاسم :${$("name").value}
 اللقب: ${$("family").value}
 الهاتف: ${$("phone").value}
 الولاية: ${$("wilaya").value}
